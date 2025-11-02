@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   db-svc:
     image: ekchoi3912/mydb:v1
