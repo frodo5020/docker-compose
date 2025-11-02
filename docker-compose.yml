@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  db-svc:
+    image: ekchoi3912/mydb:v1
+    container_name: db-svc
+    networks:
+      - mynet
+    restart: unless-stopped
+    volumes:
+      - db-vol:/var/lib/mysql   # DB 데이터 영구 보관
+
+  myapp:
+    image: ekchoi3912/myapp:v1
+    container_name: myapp
+    depends_on:
+      - db-svc
+    ports:
+      - "5000:5000"
+    networks:
+      - mynet
+    restart: unless-stopped
+
+networks:
+  mynet:
+    driver: bridge
+
+volumes:
+  db-vol:   # Docker Volume 선언
